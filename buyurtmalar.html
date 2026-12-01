@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buyurtmalar — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="orders">
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Asosiy menyu"></aside>
+<main class="content">
+  <div class="topbar">
+    <div class="title"><h1>Buyurtmalar</h1><div class="sub" id="ordersSub"></div></div>
+    <label class="search" data-icon="search"><input id="search" type="search" placeholder="Raqam, mijoz yoki taom" aria-label="Buyurtmalarni qidirish"></label>
+    <button type="button" class="btn" data-icon="download" data-action="export-orders">Excel</button>
+    <button type="button" class="btn primary" data-icon="plus" data-action="new-order">Yangi buyurtma</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <div class="chips" id="statusChips"></div>
+    <div class="chips" id="payChips" style="margin-left:auto"></div>
+  </div>
+  <section class="card" style="padding:8px">
+    <div class="table-wrap"><table style="min-width:900px">
+      <thead><tr><th>№</th><th>Vaqt</th><th>Mijoz</th><th>Tarkibi</th><th>Turi</th><th>Kuryer</th><th>To'lov</th><th class="right">Summa</th><th>Holat</th><th><span class="sr">Amallar</span></th></tr></thead>
+      <tbody id="orderRows"></tbody>
+    </table></div>
+    <p id="emptyOrders" class="muted" style="text-align:center;padding:32px" hidden>Bu filtr bo'yicha buyurtma yo'q.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 12px 6px;font-size:14px;color:var(--soft)">
+      <span id="ordersInfo" style="margin-right:auto"></span>
+      <button type="button" class="btn" data-soon>Oldingi</button><button type="button" class="btn" data-soon>Keyingi</button>
+    </div>
+  </section>
+  <p class="foot">Namuna ma'lumotlar: raqamlar va ismlar o'ylab topilgan.</p>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

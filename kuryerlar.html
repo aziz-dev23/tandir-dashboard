@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuryerlar — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="couriers">
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Asosiy menyu"></aside>
+<main class="content">
+  <div class="topbar">
+    <div class="title"><h1>Kuryerlar</h1><div class="sub">Kim qancha olib ketdi va qancha pul topshirdi</div></div>
+    <button type="button" class="btn" data-icon="download" data-action="export-couriers">Hisobot</button>
+    <button type="button" class="btn primary" data-icon="plus" data-action="new-courier">Kuryer qo'shish</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="cards" id="courierCards"></div>
+  <section class="card flush">
+    <div class="card-head"><h2>Kassaga topshirish tarixi</h2></div>
+    <div class="table-wrap"><table style="min-width:560px">
+      <thead><tr><th>Vaqt</th><th>Kuryer</th><th class="right">Summa</th><th>Qabul qildi</th><th>Izoh</th></tr></thead>
+      <tbody id="handoverRows"></tbody>
+    </table></div>
+  </section>
+  <p class="foot">Namuna ma'lumotlar: raqamlar va ismlar o'ylab topilgan.</p>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

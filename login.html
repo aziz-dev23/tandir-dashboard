@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirish — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login-page">
+<main class="login-card card">
+  <div class="logo" style="padding:0;margin-bottom:8px">
+    <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 10l1 4M15 10l-1 4M12 9v5"/></svg></div>
+    <div><b>Tandir</b><small>Boshqaruv paneli</small></div>
+  </div>
+  <h1 style="font-size:24px">Tizimga kirish</h1>
+  <form id="loginForm" novalidate>
+    <label>Login<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+    <label>Parol<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="loginError" role="alert" hidden></p>
+    <button type="submit" class="btn primary" style="justify-content:center">Kirish</button>
+  </form>
+</main>
+<script src="assets/login.js"></script>
+</body>
+</html>

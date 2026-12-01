@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosh panel — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="dashboard">
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Asosiy menyu"></aside>
+<main class="content">
+  <div class="topbar">
+    <div class="title"><h1>Bosh panel</h1><div class="sub" id="date"></div></div>
+    <button type="button" class="btn" data-icon="calendar" data-soon>Bugun</button>
+    <a class="btn primary" href="buyurtmalar.html#new" data-icon="plus">Yangi buyurtma</a>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <section class="card day-card" id="dayCard" hidden>
+    <div class="day-grid">
+      <div class="day-stats" id="dayStats"></div>
+      <div class="day-main">
+        <h2>Tushum: bugun va bir hafta oldin</h2>
+        <div class="lc" id="dayChart"></div>
+        <div class="lc-legend" id="dayLegend"></div>
+      </div>
+    </div>
+  </section>
+  <div class="row" id="channelRow" hidden>
+    <section class="card channel" style="flex:1 1 420px">
+      <h2>Olib ketish</h2>
+      <div class="ch-stats" id="pickupStats"></div>
+      <div class="lc" id="pickupChart"></div>
+      <div class="lc-legend" id="pickupLegend"></div>
+    </section>
+    <section class="card channel" style="flex:1 1 420px">
+      <h2>Yetkazish</h2>
+      <div class="ch-stats" id="deliveryStats"></div>
+      <div class="lc" id="deliveryChart"></div>
+      <div class="lc-legend" id="deliveryLegend"></div>
+    </section>
+  </div>
+  <section class="card flush" id="compareCard" hidden>
+    <div class="card-head" style="flex-wrap:wrap;gap:8px 16px">
+      <div style="margin-right:auto"><h2 id="compareTitle">O'tgan hafta bilan solishtirish</h2><div class="muted" id="compareSub" style="font-size:13px;margin-top:4px"></div></div>
+      <div id="trendBadge"></div>
+    </div>
+    <div class="notice compare-summary" id="compareSummary"></div>
+    <div class="forecast" id="forecastBox" hidden>
+      <div class="forecast-head">
+        <h3>Kun oxiriga prognoz</h3>
+        <div class="forecast-legend" id="forecastLegend"></div>
+      </div>
+      <div class="forecast-chart" id="forecastChart"></div>
+    </div>
+    <div class="table-wrap"><table style="min-width:640px">
+      <thead><tr><th>Ko'rsatkich</th><th class="right">Bugun</th><th class="right" id="lwHead">O'tgan hafta</th><th class="right">Farq</th><th class="right">O'zgarish</th><th class="right">Kechaga nisbatan</th></tr></thead>
+      <tbody id="compareRows"></tbody>
+    </table></div>
+  </section>
+  <div class="row">
+    <section class="card grow">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px">
+        <h2 style="margin-right:auto">Soatlar bo'yicha tushum</h2>
+        <span class="legend"><span class="dot" style="background:var(--online)"></span>Onlayn</span>
+        <span class="legend"><span class="dot" style="background:var(--cash)"></span>Naqd</span>
+        <span class="legend" id="trendLegend" hidden><span class="trend-key"></span>Trend</span>
+        <span class="legend" id="fcLegend" hidden><span class="trend-key fc"></span>Prognoz</span>
+        <span class="legend" id="lwLegend" hidden><span class="lw-key"></span>O'tgan hafta</span>
+      </div>
+      <div class="bars" id="bars" role="img" aria-label="Soatlar bo'yicha naqd va onlayn tushum"></div>
+      <div class="bar-labels" id="barLabels" aria-hidden="true"></div>
+    </section>
+    <section class="card side" style="display:flex;flex-direction:column;gap:14px">
+      <h2>To'lov turlari</h2>
+      <div id="payments" style="display:flex;flex-direction:column;gap:14px"></div>
+      <div class="notice" id="debtNotice" style="margin-top:auto"></div>
+    </section>
+  </div>
+  <section class="card flush" id="hoursCard" hidden>
+    <div class="card-head" style="flex-wrap:wrap;gap:8px 16px">
+      <div style="margin-right:auto"><h2>Soatma-soat solishtirish</h2><div class="muted" id="hoursSub" style="font-size:13px;margin-top:4px"></div></div>
+      <span class="legend"><span class="hb-key up"></span>O'sish</span>
+      <span class="legend"><span class="hb-key down"></span>Pasayish</span>
+    </div>
+    <div class="notice compare-summary" id="hoursSummary"></div>
+    <div class="table-wrap"><table style="min-width:820px">
+      <thead><tr><th>Soat</th><th class="right">Bugun</th><th class="right">Buyurtma</th><th class="right" id="hoursLwHead">O'tgan hafta</th><th class="center">Farq</th><th class="right">O'zgarish</th><th class="right">Kechaga nisbatan</th></tr></thead>
+      <tbody id="hoursRows"></tbody>
+      <tfoot id="hoursFoot"></tfoot>
+    </table></div>
+  </section>
+  <div class="row">
+    <section class="card flush" style="flex:999 1 520px">
+      <div class="card-head"><h2>Kuryerlar bugun</h2><a href="kuryerlar.html" class="strong" style="text-decoration:none;font-size:14px">Batafsil</a></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Kuryer</th><th class="right">Buyurtma</th><th class="right">Naqd yig'di</th><th class="right">Kassaga qarz</th><th>Holat</th></tr></thead>
+        <tbody id="courierRows"></tbody>
+      </table></div>
+    </section>
+    <section class="card" style="flex:1 1 320px">
+      <div style="display:flex;align-items:center;margin-bottom:8px"><h2 style="margin-right:auto">So'nggi buyurtmalar</h2><a href="buyurtmalar.html" class="strong" style="text-decoration:none;font-size:14px">Hammasi</a></div>
+      <div id="recent"></div>
+    </section>
+  </div>
+  <p class="foot">Namuna ma'lumotlar: raqamlar va ismlar o'ylab topilgan.</p>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moliya — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="finance">
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Asosiy menyu"></aside>
+<main class="content">
+  <div class="topbar">
+    <div class="title"><h1>Moliya va buxgalteriya</h1><div class="sub" id="financeSub"></div></div>
+    <div class="month">
+      <button type="button" class="icon-btn" aria-label="Oldingi oy" data-icon="left" data-action="month-prev"></button>
+      <span id="month"></span>
+      <button type="button" class="icon-btn" aria-label="Keyingi oy" data-icon="right" data-action="month-next"></button>
+    </div>
+    <button type="button" class="btn" data-icon="download" data-action="export-finance">Excel hisobot</button>
+    <button type="button" class="btn primary" data-icon="plus" data-action="new-expense">Xarajat qo'shish</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="row">
+    <section class="card" style="flex:1 1 380px">
+      <h2 style="margin-bottom:12px">Foyda va zarar hisoboti</h2>
+      <table><tbody id="pnl"></tbody></table>
+    </section>
+    <section class="card side" style="display:flex;flex-direction:column;gap:14px">
+      <h2>Xarajatlar tuzilmasi</h2>
+      <div id="expBars" style="display:flex;flex-direction:column;gap:14px"></div>
+    </section>
+  </div>
+  <section class="card flush">
+    <div class="card-head"><h2>Kirim-chiqim jurnali</h2><div class="chips" id="journalTabs"></div></div>
+    <div class="table-wrap"><table style="min-width:760px">
+      <thead><tr><th>Sana</th><th>Izoh</th><th>Kategoriya</th><th>Hisob</th><th class="right">Kirim</th><th class="right">Chiqim</th></tr></thead>
+      <tbody id="journal"></tbody>
+    </table></div>
+  </section>
+  <p class="foot">Namuna ma'lumotlar: raqamlar va ismlar o'ylab topilgan.</p>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

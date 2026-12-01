@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menyu va stop — Tandir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="stop">
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Asosiy menyu"></aside>
+<main class="content">
+  <div class="topbar">
+    <div class="title"><h1>Menyu va stop</h1><div class="sub">Stopdagi mahsulot mijoz menyusida ko'rinmaydi</div></div>
+    <label class="search" data-icon="search"><input id="stopSearch" type="search" placeholder="Mahsulot nomi" aria-label="Mahsulot qidirish"></label>
+    <a class="btn" href="menu.html" target="_blank" rel="noopener">Mijoz menyusini ochish</a>
+    <button type="button" class="btn primary" data-icon="plus" data-action="new-product" id="newProductBtn" hidden>Mahsulot qo'shish</button>
+  </div>
+  <div class="kpis" id="stopKpis"></div>
+  <div class="chips" id="stopChips"></div>
+  <div class="cards stop-cards" id="stopCards"></div>
+  <section class="card" id="removedCard" hidden>
+    <h2>Menyudan o'chirilganlar</h2>
+    <div class="sub" style="margin:4px 0 8px">Mijozga va buyurtma formasida ko'rinmaydi. Eski buyurtmalarda nomi va narxi saqlanib qoladi.</div>
+    <div id="removedList"></div>
+  </section>
+  <section class="card flush">
+    <div class="card-head"><h2>Bugungi o'zgarishlar</h2></div>
+    <div class="table-wrap"><table style="min-width:560px">
+      <thead><tr><th>Vaqt</th><th>Mahsulot</th><th>Amal</th><th>Tafsilot</th><th>Kim</th></tr></thead>
+      <tbody id="stopLog"></tbody>
+    </table></div>
+  </section>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
